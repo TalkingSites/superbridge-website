@@ -20,6 +20,8 @@ LIGHT = {"ground": "#FAFAF8", "ink": "#101114", "tone": 0.075}
 NIGHT = {"ground": "#111317", "ink": "#FFFFFF", "tone": 0.07}
 ACCENT = "#D8481F"
 PLATFORMS = ["#26A5E4", "#5865F2", "#3A76F0", "#25D366", "#0DBD8B"]  # tg dc sig wa mx
+# Ember: the brand orange and its neighbours, for when the colour should read as Superbridge.
+EMBER = ["#D8481F", "#F0763A", "#B23A15", "#F59E5B", "#E25A26"]
 
 
 def hex_rgb(c):
@@ -42,6 +44,12 @@ def heat_corner(x, y, reach=0.95):
     """1 at the bottom-right corner, fading to 0 about two thirds of the way across."""
     d = math.hypot(1 - x / W, (1 - y / H) * 0.9)
     return smooth(reach - d, 0.3, 0.9)
+
+
+def heat_login(x, y):
+    """For a centred card: warm along the whole bottom, hottest up both lower corners."""
+    edge = abs(x / W - 0.5) * 2
+    return smooth(y / H + 0.28 * edge, 0.55, 1.12)
 
 
 def heat_bottom(x, y):
@@ -685,7 +693,7 @@ def rooms(pal, name, style, seed=81, open_centre=False):
 # up, down, left or right) for a longer run to its stop. Some trunks carry two
 # lines that share the diagonal and then split, one square each way. Mostly
 # five lines a room, never four. Rooms stand apart, with the odd dotted link.
-def metro(pal, name, seed=91):
+def metro(pal, name, seed=91, colours=PLATFORMS, heat=heat_corner):
     rnd = random.Random(seed)
     g = 24
     diagonals = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
@@ -704,14 +712,14 @@ def metro(pal, name, seed=91):
             j = min((k for k in range(len(hubs)) if k != i),
                     key=lambda k: (hubs[k][0] - x) ** 2 + (hubs[k][1] - y) ** 2)
             x2, y2 = hubs[j]
-            h = heat_corner((x + x2) / 2, (y + y2) / 2)
+            h = heat((x + x2) / 2, (y + y2) / 2)
             links_layer.append(
                 f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" stroke="{mix(tone(pal, 1.6), tone(pal, 3), h)}" '
                 f'stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>'
             )
 
     for x, y in hubs:
-        h = heat_corner(x, y)
+        h = heat(x, y)
         n = rnd.choice((3, 5, 5, 5, 5, 6))
         trunks = rnd.sample(diagonals, min(4, n if n < 4 else 4))
         if n == 3:
@@ -727,7 +735,7 @@ def metro(pal, name, seed=91):
             for dx, dy in turns:
                 b = rnd.randint(2, 3)
                 ex, ey = bx + dx * b * g, by + dy * b * g
-                colour = mix(tone(pal, 1.5), PLATFORMS[(first + line) % 5], smooth(h, 0.1, 0.85))
+                colour = mix(tone(pal, 1.5), colours[(first + line) % len(colours)], smooth(h, 0.1, 0.85))
                 line += 1
                 lines_layer.append(
                     f'<polyline points="{x},{y} {bx},{by} {ex},{ey}" fill="none" stroke="{colour}" '
@@ -776,5 +784,8 @@ if __name__ == "__main__":
     rooms(NIGHT, "sb-bg-rooms-open-night.svg", "routed", open_centre=True)
     metro(LIGHT, "sb-bg-metro.svg")
     metro(NIGHT, "sb-bg-metro-night.svg")
+    metro(NIGHT, "sb-bg-metro-ember-night.svg", colours=EMBER)
+    metro(NIGHT, "sb-bg-metro-ember-login.svg", colours=EMBER, heat=heat_login)
+    metro(LIGHT, "sb-bg-metro-ember-login-light.svg", colours=EMBER, heat=heat_login)
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "KB")

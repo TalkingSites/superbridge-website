@@ -1,0 +1,243 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap");
+
+/* ==========================================================================
+   Superbridge: authentik theme
+   A white card on Metro Ember Login (light), Superbridge type and orange.
+   Applied as: Admin → Brands → auth.superbridge.chat → Custom CSS
+   (scripts/authentik-brand-css.sh in superbridge-app sets it from this file).
+   Selectors are doubled for PatternFly 4 (.pf-c-) and 5 (.pf-v5-c-), so this
+   works whichever authentik version is running.
+   ========================================================================== */
+
+:root {
+  --sb-accent:      #D8481F;
+  --sb-accent-deep: #B23A15;   /* links and hover: 5.3:1 on white, the plain accent is not enough for text */
+  --sb-ink:         #101114;
+  --sb-muted:       #62666E;
+  --sb-line:        #E2E4E8;
+  --sb-field:       #FAFAF8;
+  --sb-display:     'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --sb-body:        'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+
+  /* Recolour PatternFly at the root so anything left unstyled still lands on-brand. */
+  --pf-global--FontFamily--sans-serif: var(--sb-body);
+  --pf-global--FontFamily--heading--sans-serif: var(--sb-display);
+  --pf-global--primary-color--100: #D8481F;
+  --pf-global--primary-color--200: #B23A15;
+  --pf-global--active-color--100:  #D8481F;
+  --pf-global--link--Color:        #B23A15;
+  --pf-global--link--Color--hover: #8F2E10;
+  --pf-v5-global--FontFamily--text: var(--sb-body);
+  --pf-v5-global--FontFamily--heading: var(--sb-display);
+  --pf-v5-global--primary-color--100: #D8481F;
+  --pf-v5-global--primary-color--200: #B23A15;
+  --pf-v5-global--active-color--100:  #D8481F;
+  --pf-v5-global--link--Color:        #B23A15;
+  --pf-v5-global--link--Color--hover: #8F2E10;
+}
+
+/* --- the card ------------------------------------------------------------ */
+.pf-c-login__main,
+.pf-v5-c-login__main {
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 17, 20, .06);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16, 17, 20, .08),
+              0 24px 60px -24px rgba(16, 17, 20, .35);
+  overflow: hidden;
+  font-family: var(--sb-body);
+}
+
+/* --- the wordmark, drawn here so it needs no hosted file ------------------
+   An orange dot and "superbridge", as on the site. The uploaded logo is
+   hidden; set a real logo URL on the brand later and delete this block. */
+.pf-c-login__main-header,
+.pf-v5-c-login__main-header { padding-top: 36px; }
+
+.pf-c-brand,
+.pf-v5-c-brand,
+.ak-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.pf-c-brand img,
+.pf-v5-c-brand img,
+.ak-brand img { display: none; }
+.pf-c-brand::before,
+.pf-v5-c-brand::before,
+.ak-brand::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sb-accent);
+  transform: translateY(-7px);
+}
+.pf-c-brand::after,
+.pf-v5-c-brand::after,
+.ak-brand::after {
+  content: "superbridge";
+  font: 700 30px/1 var(--sb-display);
+  letter-spacing: -.025em;
+  color: var(--sb-ink);
+}
+
+/* --- headings ------------------------------------------------------------ */
+.pf-c-title,
+.pf-v5-c-title {
+  font-family: var(--sb-display);
+  color: var(--sb-ink);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.pf-c-login__main-header p,
+.pf-v5-c-login__main-header p { color: var(--sb-muted); }
+
+/* --- fields -------------------------------------------------------------- */
+.pf-c-form__label-text,
+.pf-v5-c-form__label-text {
+  color: var(--sb-ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+.pf-c-form__label-required,
+.pf-v5-c-form__label-required { color: var(--sb-accent); }
+
+.pf-c-form-control,
+.pf-v5-c-form-control,
+.pf-c-form-control input,
+.pf-v5-c-form-control input {
+  background: var(--sb-field);
+  background-image: none;          /* kills PF4's bottom-border gradient trick */
+  border: 1px solid var(--sb-line);
+  border-radius: 10px;
+  color: var(--sb-ink);
+  font-family: var(--sb-body);
+  padding: 11px 13px;
+  height: auto;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.pf-c-form-control:hover,
+.pf-v5-c-form-control:hover { border-color: #C9CCD2; }
+
+.pf-c-form-control:focus,
+.pf-c-form-control:focus-within,
+.pf-v5-c-form-control:focus,
+.pf-v5-c-form-control:focus-within {
+  border: 1px solid var(--sb-accent);
+  box-shadow: 0 0 0 3px rgba(216, 72, 31, .18);
+  outline: none;
+}
+.pf-c-form-control::placeholder,
+.pf-v5-c-form-control::placeholder { color: #9A9EA6; font-style: normal; }
+
+/* stop the browser's yellow autofill wash */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--sb-field) inset;
+  -webkit-text-fill-color: var(--sb-ink);
+}
+
+/* --- buttons ------------------------------------------------------------- */
+.pf-c-button.pf-m-primary,
+.pf-v5-c-button.pf-m-primary {
+  background: var(--sb-accent);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-family: var(--sb-body);
+  font-weight: 700;
+  letter-spacing: .01em;
+  box-shadow: 0 1px 2px rgba(16, 17, 20, .18);
+  transition: background .15s ease, transform .08s ease;
+}
+.pf-c-button.pf-m-primary:hover,
+.pf-v5-c-button.pf-m-primary:hover { background: var(--sb-accent-deep); }
+.pf-c-button.pf-m-primary:active,
+.pf-v5-c-button.pf-m-primary:active { transform: translateY(1px); }
+.pf-c-button.pf-m-primary:focus-visible,
+.pf-v5-c-button.pf-m-primary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(216, 72, 31, .35);
+}
+
+.pf-c-button.pf-m-secondary,
+.pf-v5-c-button.pf-m-secondary {
+  color: var(--sb-accent-deep);
+  border: 1px solid var(--sb-line);
+  border-radius: 10px;
+  background: transparent;
+}
+
+/* --- links inside the card ----------------------------------------------- */
+.pf-c-login__main a,
+.pf-v5-c-login__main a { color: var(--sb-accent-deep); font-weight: 600; }
+.pf-c-login__main a:hover,
+.pf-v5-c-login__main a:hover { color: #8F2E10; }
+
+/* --- the strip under the card ("Need an account? Sign up") --------------- */
+.pf-c-login__main-footer-band,
+.pf-v5-c-login__main-footer-band {
+  background: var(--sb-field);
+  border-top: 1px solid var(--sb-line);
+}
+
+/* --- sign-up as a real button ---------------------------------------------
+   Most people arriving here need an account, so "Need an account? Sign up."
+   becomes a full-width button as big as Log in. Matched on the sign-up flow's
+   address, so the "Forgot password" link next to it is left alone. */
+.pf-c-login__main-footer-band-item:has(a[href*="superbridge-signup"]),
+.pf-v5-c-login__main-footer-band-item:has(a[href*="superbridge-signup"]) {
+  font-size: 0;
+  text-align: center;
+}
+.pf-c-login__main-footer-band-item:has(a[href*="superbridge-signup"])::before,
+.pf-v5-c-login__main-footer-band-item:has(a[href*="superbridge-signup"])::before {
+  content: "New here?";
+  font: 600 14px var(--sb-body);
+  color: var(--sb-muted);
+}
+.pf-c-login__main a[href*="superbridge-signup"],
+.pf-v5-c-login__main a[href*="superbridge-signup"] {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--sb-accent);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--sb-accent-deep);
+  font: 700 0/1.2 var(--sb-body);
+  text-align: center;
+  text-decoration: none;
+  transition: background .15s ease;
+}
+.pf-c-login__main a[href*="superbridge-signup"]::after,
+.pf-v5-c-login__main a[href*="superbridge-signup"]::after {
+  content: "Create an account";
+  font-size: 16px;
+}
+.pf-c-login__main a[href*="superbridge-signup"]:hover,
+.pf-v5-c-login__main a[href*="superbridge-signup"]:hover {
+  background: rgba(216, 72, 31, .07);
+  color: var(--sb-accent-deep);
+}
+
+/* --- "Powered by authentik", on the light Ember Login background ---------- */
+.pf-c-login__footer,
+.pf-v5-c-login__footer,
+.pf-c-login__footer a,
+.pf-v5-c-login__footer a,
+.pf-c-login__footer li,
+.pf-v5-c-login__footer li {
+  color: rgba(16, 17, 20, .5);
+  font-family: var(--sb-body);
+}
+.pf-c-login__footer a:hover,
+.pf-v5-c-login__footer a:hover { color: var(--sb-ink); }
+
+/* The flow background is uploaded per flow (Ember Login, light). Its colour
+   runs along the bottom, so anchor the crop there on tall phone screens. */
+.pf-c-background-image,
+.pf-v5-c-background-image { background-position: center bottom; }

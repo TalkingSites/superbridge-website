@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superbridge sign-in preview</title>
+<!-- base.css stands in for the PatternFly CSS authentik already ships. Preview only, never paste it. -->
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="superbridge.css">
+<style>
+  .pf-c-background-image { background: #111317 url("../backgrounds/sb-bg-metro-night.svg") 74% 74% / cover no-repeat; }
+  body.light .pf-c-background-image { background: #FAFAF8 url("../backgrounds/sb-bg-metro.svg") 74% 74% / cover no-repeat; }
+  body.ember .pf-c-background-image { background-image: url("../backgrounds/sb-bg-metro-ember-night.svg"); }
+  body.ember-login .pf-c-background-image { background-image: url("../backgrounds/sb-bg-metro-ember-login.svg"); background-position: center bottom; }
+  body.ember-light .pf-c-background-image { background: #FAFAF8 url("../backgrounds/sb-bg-metro-ember-login-light.svg") center bottom / cover no-repeat; }
+  body:not(.ember-light):not(.light) .pf-c-login__footer a { color: rgba(244, 244, 242, .62); }
+  .switcher {
+    position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: 20px;
+    display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+    background: rgba(16, 17, 20, .78); backdrop-filter: blur(10px);
+    font: 600 13px/1 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  }
+  .switcher button, .switcher a {
+    color: #E4E5E8; background: none; border: 0; cursor: pointer; text-decoration: none;
+    padding: 8px 15px; border-radius: 999px; font: inherit;
+  }
+  .switcher [aria-pressed="true"] { background: #FFFFFF; color: #101114; }
+</style>
+</head>
+<body class="ember-light">
+<div class="pf-c-background-image"></div>
+<div class="pf-c-login">
+  <div class="pf-c-login__container">
+    <div class="pf-c-login__main">
+      <header class="pf-c-login__main-header">
+        <div class="pf-c-brand ak-brand"><img src="" alt="Superbridge"></div>
+      </header>
+      <header class="pf-c-login__main-header">
+        <h1 class="pf-c-title pf-m-3xl">Sign in</h1>
+      </header>
+      <div class="pf-c-login__main-body">
+        <form class="pf-c-form" onsubmit="return false">
+          <div class="pf-c-form__group">
+            <label class="pf-c-form__label" for="uid">
+              <span class="pf-c-form__label-text">Email or Username</span><span class="pf-c-form__label-required">*</span>
+            </label>
+            <input class="pf-c-form-control" id="uid" type="text" placeholder="Email or Username">
+          </div>
+          <div class="pf-c-form__group pf-m-action">
+            <button class="pf-c-button pf-m-primary pf-m-block" type="submit">Log in</button>
+          </div>
+        </form>
+      </div>
+      <footer class="pf-c-login__main-footer">
+        <div class="pf-c-login__main-footer-band">
+          <p class="pf-c-login__main-footer-band-item">Need an account? <a id="enroll" href="/if/flow/superbridge-signup/">Sign up.</a></p>
+        </div>
+      </footer>
+    </div>
+    <footer class="pf-c-login__footer">
+      <ul class="pf-c-list pf-m-inline"><li><a href="#">Powered by authentik</a></li></ul>
+    </footer>
+  </div>
+</div>
+<nav class="switcher" aria-label="Background">
+  <button type="button" data-bg="ember-light" aria-pressed="true">Ember Login Light</button>
+  <button type="button" data-bg="ember-login" aria-pressed="false">Ember Login</button>
+  <button type="button" data-bg="ember" aria-pressed="false">Ember</button>
+  <button type="button" data-bg="night" aria-pressed="false">Metro Night</button>
+  <button type="button" data-bg="light" aria-pressed="false">Metro</button>
+  <a href="../backgrounds.html">Gallery</a>
+</nav>
+<script>
+  document.querySelectorAll('.switcher button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.body.className = b.dataset.bg;
+      document.querySelectorAll('.switcher button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    });
+  });
+</script>
+</body>
+</html>

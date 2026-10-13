@@ -4,6 +4,8 @@
 
 Rooms on a dot grid. Every line leaves its room on a diagonal, then turns square for a longer run to its stop, and some lines share a trunk before splitting. Mostly five lines a room, never four. The field stays grey and calm; the platform colours gather in the bottom-right corner.
 
+**Sign-in pages use Ember Login**: `backgrounds/sb-bg-metro-ember-login-light.svg`. Same Metro grammar, but the rooms glow in the brand oranges along the whole bottom edge, so they frame a centred card. The theme for it is `authentik/superbridge.css` (preview: `authentik/preview.html`).
+
 Everything else in `backgrounds/` is exploration, kept for reference. Browse it all in `backgrounds.html`.
 
 ## Using it
