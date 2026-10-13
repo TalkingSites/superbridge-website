@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superbridge backgrounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  :root {
+    --page: #FAFAF8;
+    --text: #101114;
+    --muted: #62666E;
+    --line: #E2E4E8;
+    --surface: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #0B0C0E;
+      --text: #F4F4F2;
+      --muted: #9A9EA6;
+      --line: #26282D;
+      --surface: #16181C;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font-family: var(--sb-body); line-height: 1.5; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 16px 80px; }
+
+  header { display: grid; gap: 14px; margin-bottom: 28px; }
+  h1 { font: 700 clamp(34px, 5vw, 56px)/1.02 var(--sb-display); letter-spacing: -0.02em; margin: 0; }
+  h1 .dot { display: inline-block; width: 0.3em; height: 0.3em; border-radius: 50%; background: var(--sb-accent); vertical-align: 0.6em; margin-right: 0.1em; }
+  .lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: 18px; }
+  h2.set { font: 700 28px var(--sb-display); letter-spacing: -0.01em; margin: 56px 0 4px; }
+  .set-note { margin: 0 0 20px; color: var(--muted); }
+
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 8px 0 24px; padding: 0; list-style: none; }
+  .rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .rules strong { display: block; font: 700 16px var(--sb-display); }
+  .rules span { color: var(--muted); font-size: 15px; }
+
+  .controls { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; background: var(--page); }
+  .controls button, .viewer-bar button {
+    font: 600 14px var(--sb-body); color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer;
+  }
+  .controls button[aria-pressed="true"] { background: var(--text); color: var(--page); border-color: var(--text); }
+  .controls .hint { align-self: center; margin-left: auto; font: 500 13px var(--sb-mono); color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 28px; }
+  figure { margin: 0; }
+  .stage {
+    position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 16 / 10; border-radius: 16px;
+    overflow: hidden; border: 1px solid var(--line); container-type: inline-size; cursor: zoom-in;
+  }
+  .stage:focus-visible { outline: 3px solid var(--sb-accent); outline-offset: 3px; }
+  body[data-frame="tall"] .grid .stage { aspect-ratio: 9 / 16; max-height: 560px; }
+
+  /* Login: a stand-in for Authentik's centred card. */
+  .card {
+    position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+    width: min(44cqw, 300px); min-width: 150px; background: #FFFFFF; color: #101114; text-align: left;
+    border-radius: 10px; padding: 18px 16px 16px; box-shadow: 0 14px 34px -14px rgba(16, 17, 20, 0.5);
+  }
+  .logo { display: flex; align-items: center; gap: 5px; font: 700 13px var(--sb-display); }
+  .logo i { width: 7px; height: 7px; border-radius: 50%; background: var(--sb-accent); }
+  .card h3 { font: 700 13px var(--sb-display); margin: 10px 0 8px; }
+  .field { height: 15px; border: 1px solid #E2E4E8; border-radius: 4px; margin-bottom: 5px; background: #FAFAF8; }
+  .btn { height: 17px; border-radius: 4px; background: var(--sb-accent); margin-top: 8px; }
+
+  /* Headline: left-aligned copy on a plate, the way a site header or slide uses it. */
+  .page { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); width: 56%; text-align: left; }
+  .page::before {
+    content: ""; position: absolute; inset: -18% -14%; border-radius: 40%;
+    background: var(--plate); filter: blur(22px); z-index: 0;
+  }
+  .page > * { position: relative; }
+  .page h3 { font: 700 clamp(18px, 6.2cqw, 64px)/1.02 var(--sb-display); letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+  .page p { margin: 6px 0 0; font-size: clamp(11px, 2.4cqw, 22px); color: var(--ink); opacity: 0.72; }
+  .light { --plate: rgba(250, 250, 248, 0.85); --ink: #101114; }
+  .night { --plate: rgba(17, 19, 23, 0.85); --ink: #F4F4F2; }
+
+  .card, .page { display: none; }
+  body[data-overlay="login"] .card,
+  body[data-overlay="page"] .page { display: block; }
+
+  figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin-top: 12px; }
+  figcaption strong { font: 700 20px var(--sb-display); }
+  .tag { font: 500 12px var(--sb-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+  .desc { margin: 4px 0 0; color: var(--muted); }
+  .path { font: 500 12px var(--sb-mono); color: var(--muted); margin-top: 4px; word-break: break-all; }
+
+  /* Full-screen viewer: the background at real size, nothing to zoom. */
+  .viewer { position: fixed; inset: 0; z-index: 10; }
+  .viewer[hidden] { display: none; }
+  .viewer .stage { position: absolute; inset: 0; aspect-ratio: auto; border: 0; border-radius: 0; cursor: default; }
+  .viewer .card { width: min(380px, 86vw); padding: 28px 26px 24px; }
+  .viewer .logo { font-size: 18px; } .viewer .logo i { width: 9px; height: 9px; }
+  .viewer .card h3 { font-size: 20px; margin: 16px 0 14px; }
+  .viewer .field { height: 38px; margin-bottom: 10px; } .viewer .btn { height: 40px; margin-top: 14px; }
+  .viewer-bar {
+    position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 999px;
+    background: rgba(16, 17, 20, 0.72); backdrop-filter: blur(10px); color: #F4F4F2;
+    max-width: calc(100vw - 32px);
+  }
+  .viewer-bar button { background: rgba(255, 255, 255, 0.1); color: #F4F4F2; border-color: transparent; padding: 8px 14px; }
+  .viewer-bar button:hover { background: rgba(255, 255, 255, 0.2); }
+  .viewer-name { font: 700 15px var(--sb-display); padding: 0 6px; white-space: nowrap; }
+  .viewer-count { font: 500 12px var(--sb-mono); opacity: 0.7; white-space: nowrap; }
+  @media (max-width: 520px) { .viewer-count { display: none; } }
+</style>
+</head>
+<body data-overlay="login" data-frame="wide">
+<div class="wrap">
+  <header>
+    <h1><span class="dot"></span>Backgrounds</h1>
+    <p class="lede">One alphabet and one mechanic: scatter, then gather. Each motif is barely there across the canvas, picks up the platform colours near one edge, and meets a single orange dot.</p>
+  </header>
+
+  <ul class="rules">
+    <li><strong>Scatter, then gather</strong><span>Most of the canvas sits a few percent off the ground.</span></li>
+    <li><strong>The centre stays calm</strong><span>A wash of the ground over the middle, so cards land on quiet.</span></li>
+    <li><strong>Colour at one edge</strong><span>Platform colours gather bottom-right. Keep copy left.</span></li>
+    <li><strong>One orange note</strong><span>The accent appears once per background, never as a field.</span></li>
+  </ul>
+
+  <div class="controls" role="group" aria-label="Preview">
+    <button type="button" data-set="overlay" data-value="login" aria-pressed="true">Login card</button>
+    <button type="button" data-set="overlay" data-value="page" aria-pressed="false">Headline</button>
+    <button type="button" data-set="overlay" data-value="none" aria-pressed="false">Bare</button>
+    <button type="button" data-set="frame" data-value="wide" aria-pressed="true">Desktop</button>
+    <button type="button" data-set="frame" data-value="tall" aria-pressed="false">Phone</button>
+    <span class="hint">click any to open full screen</span>
+  </div>
+
+  <div id="sets"></div>
+</div>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="stage" id="viewer-stage">
+    <div class="card"><div class="logo"><i></i>superbridge</div><h3>Sign in to Superbridge</h3><div class="field"></div><div class="field"></div><div class="btn"></div></div>
+    <div class="page"><h3>One room, every app.</h3><p>Telegram, Discord, Signal and WhatsApp in one conversation.</p></div>
+  </div>
+  <div class="viewer-bar">
+    <button type="button" id="prev" aria-label="Previous background">←</button>
+    <span class="viewer-name" id="viewer-name"></span>
+    <span class="viewer-count" id="viewer-count"></span>
+    <button type="button" id="next" aria-label="Next background">→</button>
+    <button type="button" id="close" aria-label="Close full screen">✕ Back</button>
+  </div>
+</div>
+
+<template id="tile">
+  <figure>
+    <div class="stage" role="button" tabindex="0">
+      <div class="card"><div class="logo"><i></i>superbridge</div><h3>Sign in to Superbridge</h3><div class="field"></div><div class="field"></div><div class="btn"></div></div>
+      <div class="page"><h3>One room, every app.</h3><p>Telegram, Discord, Signal and WhatsApp in one conversation.</p></div>
+    </div>
+    <figcaption><strong></strong><span class="tag"></span></figcaption>
+    <p class="desc"></p>
+    <div class="path"></div>
+  </figure>
+</template>
+
+<script>
+  const sets = [
+    {
+      title: 'Metro',
+      note: 'Rooms on a dot grid. Every line leaves its room on a diagonal, then turns square for a longer run to its stop, and some lines share a trunk before splitting.',
+      items: [
+        ['metro', 'Metro', 'light', 'Mostly five lines a room, never four. Rooms stand apart, with the odd dotted link.'],
+        ['metro-night', 'Metro Night', 'dark', 'The same map at night.'],
+      ],
+    },
+    {
+      title: 'Rooms',
+      note: 'Many small chats instead of one big web. Each cluster is one room with its apps joined to it, and only the odd link between neighbours.',
+      items: [
+        ['rooms-open', 'Rooms Open', 'light', 'Routed, with no ring in the middle. Mostly five lines, never four, every cluster turning one way like a pinwheel.'],
+        ['rooms-open-night', 'Rooms Open Night', 'dark', 'The pinwheels at night.'],
+        ['rooms', 'Rooms', 'light', 'Straight spokes, like a constellation of separate chats.'],
+        ['rooms-night', 'Rooms Night', 'dark', 'The same chats, lit the other way.'],
+        ['rooms-routed', 'Rooms Routed', 'light', 'Spokes routed at 45 degrees with one bend, like tiny metro maps.'],
+        ['rooms-routed-night', 'Rooms Routed Night', 'dark', 'The metro maps at night.'],
+        ['rooms-threaded', 'Rooms Threaded', 'light', 'Spokes as gently curved threads, all turning the same way.'],
+        ['rooms-threaded-night', 'Rooms Threaded Night', 'dark', 'The threads at night.'],
+      ],
+    },
+    {
+      title: 'Threadwork, considered',
+      note: 'Calmer takes on Threadwork. No accent dot: the threads simply meet, and each app owns a band of colour.',
+      items: [
+        ['threadwork-combed', 'Combed', 'light', 'Even angles, three lengths in rotation, every thread bowing the same way.'],
+        ['threadwork-combed-night', 'Combed Night', 'dark', 'The same comb, lit the other way.'],
+        ['threadwork-strands', 'Strands', 'light', 'Parallel lines gathering into one bundle, like a cable leaving the page.'],
+        ['threadwork-strands-night', 'Strands Night', 'dark', 'The cable at night.'],
+        ['threadwork-stitch', 'Stitch', 'light', 'Every point on a grid gets one stitch aimed at the meeting point.'],
+        ['threadwork-stitch-night', 'Stitch Night', 'dark', 'The current, lit the other way.'],
+        ['threadwork-sparse', 'Sparse', 'light', 'Twenty-one long threads from the edges, and nothing else.'],
+        ['threadwork-sparse-night', 'Sparse Night', 'dark', 'The quietest of the set.'],
+        ['threadwork', 'Threadwork (original)', 'light', 'The first take, for comparison.'],
+      ],
+    },
+    {
+      title: 'Gather',
+      note: 'The first set. Dots, messages and arches.',
+      items: [
+        ['gather', 'Gather', 'light', 'The workhorse. A dot grid where dots swell and take colour toward the corner.'],
+        ['gather-night', 'Gather Night', 'dark', 'The same grid, lit the other way.'],
+        ['chatter', 'Chatter', 'light', 'Three-message conversations laid like a wall. Quiet behind text.'],
+        ['chatter-night', 'Chatter Night', 'dark', 'For dark UI and email headers.'],
+        ['spans', 'Spans', 'light', 'Courses of small arches, like a viaduct seen from far off.'],
+        ['spans-night', 'Spans Night', 'dark', 'For covers, decks and badges.'],
+        ['relay', 'Relay', 'dark', 'Messages in transit. Colour rises from the bottom edge, built for a centred login card.'],
+        ['relay-light', 'Relay Light', 'light', 'The same lanes on paper.'],
+      ],
+    },
+    {
+      title: 'Connected',
+      note: 'Six more, each about how things join rather than how they sit.',
+      items: [
+        ['constellation-night', 'Constellation Night', 'dark', 'A network. Every node links to its nearest neighbours; the room is a hub.'],
+        ['constellation', 'Constellation', 'light', 'The same network on paper.'],
+        ['threadwork', 'Threadwork', 'light', 'Neighbours joined by loose arcs, and every dot near the corner throws a thread to the room.'],
+        ['threadwork-night', 'Threadwork Night', 'dark', 'The threads, lit the other way.'],
+        ['switchboard', 'Switchboard', 'light', 'A metro map. Lines run straight, then diagonal, into one interchange.'],
+        ['weave-night', 'Weave Night', 'dark', 'Warp and weft. Each thread warms into its platform colour where they cross.'],
+        ['links', 'Links', 'light', 'Interlocked rings. Near the corner, every pair is two apps joined.'],
+        ['echo-night', 'Echo Night', 'dark', 'Each platform sends out ripples; the room sits where they all cross.'],
+      ],
+    },
+  ];
+
+  const all = sets.flatMap((s) => s.items);
+  const root = document.getElementById('sets');
+  const tile = document.getElementById('tile');
+
+  for (const set of sets) {
+    const h = document.createElement('h2');
+    h.className = 'set';
+    h.textContent = set.title;
+    const p = document.createElement('p');
+    p.className = 'set-note';
+    p.textContent = set.note;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    root.append(h, p, grid);
+
+    for (const [file, name, ground, desc] of set.items) {
+      const node = tile.content.cloneNode(true);
+      const stage = node.querySelector('.stage');
+      stage.classList.add('sb-bg-' + file, ground === 'light' ? 'light' : 'night');
+      stage.setAttribute('aria-label', 'Open ' + name + ' full screen');
+      stage.addEventListener('click', () => open(file, true));
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(file, true); }
+      });
+      node.querySelector('strong').textContent = name;
+      node.querySelector('.tag').textContent = ground;
+      node.querySelector('.desc').textContent = desc;
+      node.querySelector('.path').textContent = 'assets/brand/backgrounds/sb-bg-' + file + '.svg';
+      grid.appendChild(node);
+    }
+  }
+
+  document.querySelectorAll('.controls button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.set;
+      document.body.dataset[key] = button.dataset.value;
+      document.querySelectorAll(`[data-set="${key}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    });
+  });
+
+  // Viewer. The open background lives in the URL hash, so the browser's Back
+  // button closes it and a link to one background opens straight into it.
+  const viewer = document.getElementById('viewer');
+  const viewerStage = document.getElementById('viewer-stage');
+  let current = -1;
+  let pushedHash = false;
+
+  function show(index) {
+    current = (index + all.length) % all.length;
+    const [file, name, ground] = all[current];
+    viewerStage.className = 'stage sb-bg-' + file + ' ' + (ground === 'light' ? 'light' : 'night');
+    document.getElementById('viewer-name').textContent = name;
+    document.getElementById('viewer-count').textContent = (current + 1) + ' / ' + all.length;
+    viewer.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function hide() {
+    viewer.hidden = true;
+    current = -1;
+    document.body.style.overflow = '';
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  function open(file, fromClick) {
+    if (fromClick && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+    if (location.hash !== '#' + file) {
+      history.pushState(null, '', '#' + file);
+      pushedHash = true;
+    }
+    show(all.findIndex((b) => b[0] === file));
+  }
+
+  function step(delta) {
+    const next = all[(current + delta + all.length) % all.length][0];
+    history.replaceState(null, '', '#' + next);
+    show(all.findIndex((b) => b[0] === next));
+  }
+
+  function close() {
+    if (pushedHash) {
+      pushedHash = false;
+      history.back();
+    } else {
+      history.replaceState(null, '', location.pathname + location.search);
+      hide();
+    }
+  }
+
+  function syncFromHash() {
+    const file = location.hash.slice(1);
+    const index = all.findIndex((b) => b[0] === file);
+    if (index >= 0) show(index); else hide();
+  }
+
+  window.addEventListener('popstate', () => { pushedHash = false; syncFromHash(); });
+  document.getElementById('close').addEventListener('click', close);
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
+  document.addEventListener('keydown', (e) => {
+    if (viewer.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  // Esc in browser full screen exits full screen before any keydown fires, so
+  // leaving full screen counts as closing the viewer too: one press, back to the grid.
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && !viewer.hidden) close();
+  });
+
+  syncFromHash();
+</script>
+</body>
+</html>

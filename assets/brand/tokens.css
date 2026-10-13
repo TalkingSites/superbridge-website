@@ -1,0 +1,92 @@
+/* Superbridge background system tokens.
+   Link this, then put one of the .sb-bg-* classes on <body> or a shell.
+   Colours match superbridge-website/index.html. */
+
+:root {
+  --sb-paper: #FAFAF8;
+  --sb-ink: #101114;
+  --sb-night: #111317;
+  --sb-accent: #D8481F;
+  --sb-muted: #62666E;
+  --sb-line: #E2E4E8;
+
+  /* Platform colours: motif colours in the backgrounds, never text colours. */
+  --sb-telegram: #26A5E4;
+  --sb-discord: #5865F2;
+  --sb-signal: #3A76F0;
+  --sb-whatsapp: #25D366;
+  --sb-matrix: #0DBD8B;
+
+  --sb-display: 'Space Grotesk', sans-serif;
+  --sb-body: 'Source Sans 3', sans-serif;
+  --sb-mono: 'IBM Plex Mono', monospace;
+}
+
+.sb-bg-gather, .sb-bg-gather-night,
+.sb-bg-chatter, .sb-bg-chatter-night,
+.sb-bg-spans, .sb-bg-spans-night,
+.sb-bg-relay,
+.sb-bg-constellation, .sb-bg-constellation-night,
+.sb-bg-threadwork, .sb-bg-threadwork-night,
+.sb-bg-switchboard, .sb-bg-weave-night,
+.sb-bg-links, .sb-bg-echo-night,
+.sb-bg-threadwork-combed,
+.sb-bg-threadwork-combed-night,
+.sb-bg-threadwork-strands,
+.sb-bg-threadwork-strands-night,
+.sb-bg-threadwork-stitch,
+.sb-bg-threadwork-stitch-night,
+.sb-bg-threadwork-sparse,
+.sb-bg-threadwork-sparse-night {
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Leans a quarter of the way toward the corner the colour gathers in.
+     Centring would crop the colour away on tall screens; pinning to the corner
+     would put copy on the busiest part. */
+  background-position: 74% 74%;
+}
+
+.sb-bg-gather        { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-gather.svg"); }
+.sb-bg-gather-night  { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-gather-night.svg"); }
+.sb-bg-chatter       { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-chatter.svg"); }
+.sb-bg-chatter-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-chatter-night.svg"); }
+.sb-bg-spans         { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-spans.svg"); }
+.sb-bg-spans-night   { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-spans-night.svg"); }
+
+/* Relay gathers along the whole bottom edge, for a centred card. */
+.sb-bg-relay { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-relay.svg"); background-position: center bottom; }
+.sb-bg-relay-light { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-relay-light.svg"); background-repeat: no-repeat; background-size: cover; background-position: center bottom; }
+
+/* Connected */
+.sb-bg-constellation       { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-constellation.svg"); }
+.sb-bg-constellation-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-constellation-night.svg"); }
+.sb-bg-threadwork          { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-threadwork.svg"); }
+.sb-bg-threadwork-night    { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-threadwork-night.svg"); }
+.sb-bg-switchboard         { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-switchboard.svg"); }
+.sb-bg-weave-night         { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-weave-night.svg"); }
+.sb-bg-links               { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-links.svg"); }
+.sb-bg-echo-night          { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-echo-night.svg"); }
+
+/* Threadwork, considered */
+.sb-bg-threadwork-combed { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-threadwork-combed.svg"); }
+.sb-bg-threadwork-combed-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-threadwork-combed-night.svg"); }
+.sb-bg-threadwork-strands { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-threadwork-strands.svg"); }
+.sb-bg-threadwork-strands-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-threadwork-strands-night.svg"); }
+.sb-bg-threadwork-stitch { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-threadwork-stitch.svg"); }
+.sb-bg-threadwork-stitch-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-threadwork-stitch-night.svg"); }
+.sb-bg-threadwork-sparse { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-threadwork-sparse.svg"); }
+.sb-bg-threadwork-sparse-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-threadwork-sparse-night.svg"); }
+
+/* Rooms: many small chats, each a room with its apps */
+.sb-bg-rooms { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-rooms.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-rooms-night.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-routed { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-rooms-routed.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-routed-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-rooms-routed-night.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-threaded { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-rooms-threaded.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-threaded-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-rooms-threaded-night.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-open { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-rooms-open.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-rooms-open-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-rooms-open-night.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+
+/* Metro */
+.sb-bg-metro { background-color: var(--sb-paper); background-image: url("backgrounds/sb-bg-metro.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
+.sb-bg-metro-night { background-color: var(--sb-night); background-image: url("backgrounds/sb-bg-metro-night.svg"); background-repeat: no-repeat; background-size: cover; background-position: 74% 74%; }
