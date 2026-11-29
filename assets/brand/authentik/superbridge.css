@@ -241,3 +241,9 @@ input:-webkit-autofill:focus {
    runs along the bottom, so anchor the crop there on tall phone screens. */
 .pf-c-background-image,
 .pf-v5-c-background-image { background-position: center bottom; }
+
+/* --- "Not you?": the signed-in-as name ----------------------------------- */
+ak-form-static .username,
+ak-form-static .primary-content,
+.pf-c-form__group ak-form-static { color: var(--sb-ink); }
+ak-form-static a { color: var(--sb-accent-deep); }
