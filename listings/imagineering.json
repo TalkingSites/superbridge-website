@@ -1,0 +1,30 @@
+{
+  "name": "Imagineering",
+  "description": "Whether you're a seasoned builder or just diving into agentic coding, this is your crew. We're a community of developers using agentic AI coding assistants to ship faster, learn together, and stay sharp in a space that's moving at a wild pace. Come build, share, and connect.",
+  "website": "https://imagineering.cc",
+  "icon": "https://imagineering.cc/assets/favicon.png",
+  "provider": "Self-hosted",
+  "listed": "2026-11-29",
+  "chats": [
+    {
+      "platform": "telegram",
+      "url": "https://t.me/+k-6h9pBzz200ZDJl",
+      "join": "public"
+    },
+    {
+      "platform": "discord",
+      "url": "https://discord.gg/ccSsd6G8",
+      "join": "public"
+    },
+    {
+      "platform": "signal",
+      "url": "https://signal.group/#CjQKICjnZ-2w-4rfqXPvRsVAiALpP4FRQ8QNjnEKVlC2VGHMEhBD6-xKm6vTBxox_sosyIwO",
+      "join": "public"
+    },
+    {
+      "platform": "whatsapp",
+      "url": "https://chat.whatsapp.com/H14OTB48bjPEF0IQzSd5tC",
+      "join": "public"
+    }
+  ]
+}

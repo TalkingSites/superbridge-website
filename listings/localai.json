@@ -1,0 +1,35 @@
+{
+  "name": "local AI",
+  "description": "A community for running AI offline and completely privately on your own computer. Share projects, attend workshops, talks and catchups, get help, and keep up with recent open model releases.",
+  "website": "https://localai.xdeca.com",
+  "icon": "https://localai.xdeca.com/assets/images/favicon.png",
+  "provider": "Electron Network",
+  "listed": "2026-07-05",
+  "chats": [
+    {
+      "platform": "matrix",
+      "url": "https://matrix.to/#/#localai-all:matrix.electronworkshop.com.au",
+      "join": "public"
+    },
+    {
+      "platform": "telegram",
+      "url": "https://t.me/locallyai",
+      "join": "public"
+    },
+    {
+      "platform": "discord",
+      "url": "https://discord.gg/WBs6VzkWfC",
+      "join": "public"
+    },
+    {
+      "platform": "signal",
+      "url": "https://signal.group/#CjQKIHZrZTIxzHafWjZyC9xhkgR_TR5vJLax3inH7tcI8KkREhBeU4D-TGlNR8rPLZrp_Z9N",
+      "join": "public"
+    },
+    {
+      "platform": "whatsapp",
+      "url": "https://chat.whatsapp.com/Dedt78VhMWt3ilEurODCVa",
+      "join": "public"
+    }
+  ]
+}
