@@ -16,6 +16,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const LISTINGS = join(ROOT, "listings");
 const DIST = join(ROOT, "dist");
 const SITE = "https://superbridge.chat";
+const LIST_README = "https://github.com/TalkingSites/superbridge-website/blob/main/listings/README.md";
 
 export const PLATFORMS = {
   matrix: { name: "Matrix", colour: "#0DBD8B", icon: "matrix", hosts: ["matrix.to"] },
@@ -134,6 +135,11 @@ h2{font-family:var(--display);font-size:24px;margin:48px 0 6px}
 .how{margin:48px 0 0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted)}
 .how strong{color:var(--ink)}
 footer a{display:inline-flex;align-items:center;gap:4px}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap}footer a.login{color:var(--accent);font-weight:600;text-decoration:none}footer a.login:hover{text-decoration:underline}
+.notfound{flex:1;display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+.notfound .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:10px 16px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-deep)}
 footer{margin:64px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 .dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
@@ -147,6 +153,7 @@ footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
 @media (min-width:760px) and (min-height:560px){
   body.fit .wrap{height:100dvh;display:flex;flex-direction:column}
   body.fit .nav{padding:20px 0}
+  body.fit .notfound{min-height:0}
   body.fit .listing{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:12px}
   body.fit .chats{grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:4px}
   body.fit .qr{width:min(100%,30dvh)}
@@ -175,7 +182,7 @@ function page({ title, description, url, body, fit = false }) {
 <div class="wrap">
 <nav class="nav"><a class="wordmark" href="/">superbridge</a><a class="navlink" href="/c/">All superbridged chats</a></nav>
 ${body}
-<footer><span>superbridge.chat · one room, every app.</span><a href="https://github.com/TalkingSites/superbridge-website/blob/main/listings/README.md" target="_blank" rel="noopener">List your chat ${ARROW}</a></footer>
+<footer><span>superbridge.chat · one room, every app.</span><span class="foot-links"><a href="https://github.com/TalkingSites/superbridge-website/blob/main/listings/README.md" target="_blank" rel="noopener">List your chat ${ARROW}</a><a class="login" href="https://app.superbridge.chat">Log in →</a></span></footer>
 </div>
 </body>
 </html>
@@ -263,5 +270,26 @@ writeFileSync(join(DIST, "c", "index.html"), page({
   description: "Chats that are one room across every app. Join on whichever app you use.",
   url: `${SITE}/c/`,
   body: `<h1>Superbridged chats</h1><p class="lede">Each of these is one chat across several apps. Open one to join on whichever app you already use.</p><div class="dir">${listings.map(directoryCard).join("")}</div>`,
+}));
+// Netlify serves this for any address that doesn't exist. Under /c/ it names
+// the chat that was asked for, so a mistyped or unlisted link explains itself.
+writeFileSync(join(DIST, "404.html"), page({
+  title: "Not found · superbridge",
+  description: "This page doesn't exist.",
+  url: `${SITE}/404`,
+  fit: true,
+  body: `<main class="notfound">
+<h1 id="nf-title">Page not found</h1>
+<p class="lede" id="nf-text">There's nothing at this address. It may have moved, or the link has a typo.</p>
+<div class="actions"><a class="btn primary" href="/c/">See all superbridged chats</a><a class="btn" href="/">superbridge.chat home</a></div>
+</main>
+<script>
+  const m = location.pathname.match(/^\/c\/([^/]+)/);
+  if (m) {
+    const name = decodeURIComponent(m[1]);
+    document.getElementById("nf-title").textContent = "There's no superbridged chat called " + name;
+    document.getElementById("nf-text").innerHTML = 'It may not be listed yet, or the link has a typo. If it\'s yours, <a href="${LIST_README}" target="_blank" rel="noopener">list your chat</a>.';
+  }
+</script>`,
 }));
 console.log(`Built dist/ with ${listings.length} chat page${listings.length === 1 ? "" : "s"}`);

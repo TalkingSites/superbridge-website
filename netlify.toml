@@ -1,4 +1,12 @@
-# Builds the site into dist/, with a page per listed community at /c/<name>/.
+# Builds the site into dist/, with a page per listed chat at /c/<name>/.
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Any address that doesn't exist gets the Superbridge 404 page. (Netlify uses
+# 404.html on its own too; this makes it explicit.) Real files always win, as
+# a rule without force = true only applies when nothing else matches.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
