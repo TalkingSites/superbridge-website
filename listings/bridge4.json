@@ -5,6 +5,7 @@
   "listed": "2026-11-30",
   "chats": [
     { "platform": "signal", "url": "https://signal.group/#CjQKIEKaAL4dVWbptQ9vfyLC8z9IsUwnjh0BLDAz1gvD236WEhAqYMFaekzhcUV-dd-7162A", "join": "public" },
-    { "platform": "matrix", "url": "https://matrix.to/#/#bridge4:matrix.electronworkshop.com.au", "join": "public" }
+    { "platform": "matrix", "url": "https://matrix.to/#/#bridge4:matrix.electronworkshop.com.au", "join": "public" },
+    { "platform": "telegram", "url": "https://t.me/+eb1E8lkvVLxkOWE0", "join": "public" }
   ]
 }
